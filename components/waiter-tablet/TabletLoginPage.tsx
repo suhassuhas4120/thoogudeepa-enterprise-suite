@@ -58,9 +58,11 @@ export function TabletLoginPage({ onLogin }: Props) {
   };
 
   const handleDigit = (d: string) => {
-    if (pin.length >= 4 || success) return;
-    const nextPin = pin + d;
-    setPin(nextPin);
+    if (success) return;
+    setPin((prev) => {
+      if (prev.length >= 4) return prev;
+      return prev + d;
+    });
     setError("");
   };
 
@@ -164,7 +166,7 @@ export function TabletLoginPage({ onLogin }: Props) {
             <img
               src="/assets/thoogudeepa-logo.png"
               alt="Thoogudeepa Donne Biryani Mane"
-              className="h-20 w-20 rounded-full object-cover shadow-2xl border-2 border-[#D28835]/50"
+              className="h-32 w-32 rounded-full object-cover shadow-2xl border-4 border-[#D28835]/60"
             />
           </div>
 

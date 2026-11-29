@@ -28,6 +28,11 @@
     "test:phase4": "npx tsx scripts/test-phase4-comprehensive.ts",
     "test:schema": "npx tsx scripts/test-db-schema-validation.ts",
     "test:env": "npx tsx scripts/test-env-validation.ts",
+    "test:e2e:playwright": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:sync": "playwright test e2e/06-full-multi-persona-live-sync.spec.ts --headed",
+    "test:report": "playwright show-report",
     "generate-qrs": "node scripts/generate-qr-assets.js"
   },
   "dependencies": {
@@ -36,8 +41,7 @@
     "@types/qrcode": "^1.5.6",
     "framer-motion": "^13.4.0",
     "lucide-react": "^1.47.0",
-    "next": "^15.2.1",
-    "node": "^22.23.3",
+    "next": "^16.4.2",
     "postcss": "^8.5.28",
     "qrcode": "^1.5.4",
     "react": "^19.3.0",
@@ -46,11 +50,13 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/node": "^22.13.9",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.6.1",
     "postcss": "^8.5.28",
+    "puppeteer-core": "^25.14.0",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2"
   },
